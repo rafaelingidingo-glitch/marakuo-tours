@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ChevronDown, Mountain, Camera, Compass } from "lucide-react";
+import { ChevronDown, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { whatsappLink, defaultInquiryMessage } from "@/lib/site-config";
 import { WhatsAppIcon } from "./whatsapp-icon";
@@ -40,17 +40,8 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-4xl px-4 pb-24 pt-32 text-center sm:px-6">
-        <p
-          className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-white/90 sm:text-sm"
-          data-aos="fade-down"
-          data-aos-delay="100"
-        >
-          <Mountain className="h-4 w-4 text-brand-orange" aria-hidden="true" />
-          Marakuo Tours &amp; Safaris — Tanzania
-        </p>
-
         <h1
-          className="mt-6 font-display text-4xl font-semibold leading-[1.12] text-white sm:text-5xl md:text-6xl lg:text-7xl"
+          className="font-display text-4xl font-semibold leading-[1.12] text-white sm:text-5xl md:text-6xl lg:text-7xl"
           data-aos="fade-up"
           data-aos-delay="200"
         >
@@ -100,25 +91,6 @@ export function Hero() {
             </a>
           </Button>
         </div>
-
-        <div
-          className="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs uppercase tracking-[0.2em] text-white/70 sm:text-sm"
-          data-aos="fade-up"
-          data-aos-delay="650"
-        >
-          <span className="inline-flex items-center gap-2">
-            <Camera className="h-4 w-4 text-brand-orange" aria-hidden="true" />
-            Kilimanjaro Climbing
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <Compass className="h-4 w-4 text-brand-orange" aria-hidden="true" />
-            Wildlife Safaris
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <Mountain className="h-4 w-4 text-brand-orange" aria-hidden="true" />
-            Zanzibar Tours
-          </span>
-        </div>
       </div>
 
       {/* Scroll hint */}
@@ -127,9 +99,8 @@ export function Hero() {
         aria-label="Scroll down to the About section"
         className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-white/85 transition-colors hover:text-white"
       >
-        <span className="animate-drift flex flex-col items-center gap-1">
-          <span className="text-[10px] uppercase tracking-[0.3em]">Explore</span>
-          <ChevronDown className="h-5 w-5" aria-hidden="true" />
+        <span className="animate-drift flex flex-col items-center">
+          <ChevronDown className="h-6 w-6" aria-hidden="true" />
         </span>
       </a>
     </section>

@@ -33,7 +33,7 @@ const highlights = [
 ];
 
 /**
- * About section: editorial photo collage (Serengeti + lodge) on the left,
+ * About section: the Marakuo logo displayed large on the left,
  * welcome copy, the four core services and WhatsApp / Instagram CTAs on the right.
  */
 export function About() {
@@ -41,28 +41,20 @@ export function About() {
     <section
       id="about"
       className="scroll-mt-20 py-16 md:py-24 lg:py-28"
-      aria-label="About Marakuo Tours & Safaris"
+      aria-label="About us"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Photo collage */}
+          {/* Large brand logo */}
           <div className="group relative" data-aos="fade-right">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-brand">
+            <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-3xl bg-charcoal shadow-brand-lg ring-1 ring-white/10 transition-transform duration-700 group-hover:scale-[1.02] sm:max-w-md lg:max-w-lg">
               <Image
-                src="/images/serengeti-1.jpg"
-                alt="Baobab trees silhouetted against a golden sunset over the savanna"
+                src="/marakuo-logo.jpg"
+                alt="Marakuo logo"
                 fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
-            <div className="absolute -bottom-6 -right-4 aspect-square w-1/2 overflow-hidden rounded-2xl shadow-brand-lg ring-4 ring-white sm:-right-6">
-              <Image
-                src="/images/lodge-2.jpg"
-                alt="Campfire glowing at dusk at a safari camp"
-                fill
-                sizes="(min-width: 1024px) 25vw, 50vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 90vw"
+                className="object-cover"
+                priority
               />
             </div>
           </div>
@@ -73,7 +65,7 @@ export function About() {
               align="left"
               eyebrow="About Us"
               title="A Tanzanian Welcome to the Wild"
-              description="Marakuo Tours & Safaris is a Tanzania-based operator welcoming travelers to the country's remarkable landscapes, wildlife and coastline. From the plains of the Serengeti to the beaches of Zanzibar, we share the places we know and love with genuine local care."
+              description="We are a Tanzania-based operator welcoming travelers to the country's remarkable landscapes, wildlife and coastline. From the plains of the Serengeti to the beaches of Zanzibar, we share the places we know and love with genuine local care."
             />
 
             <div data-aos="fade-left">
