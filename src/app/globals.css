@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Marakuo brand palette — do not introduce unrelated colors */
+  --color-brand-green: #08752e;
+  --color-brand-green-dark: #065c23;
+  --color-brand-green-light: #0e9a41;
+  --color-brand-orange: #e34218;
+  --color-brand-orange-dark: #c23712;
+  --color-charcoal: #171717;
+  --color-cream: #faf9f6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jost);
+  --font-display: var(--font-playfair);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #faf9f6;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #08752e;
+  --primary-foreground: #ffffff;
+  --secondary: #f1efe9;
+  --secondary-foreground: #171717;
+  --muted: #f1efe9;
+  --muted-foreground: #57534e;
+  --accent: #e34218;
+  --accent-foreground: #ffffff;
+  --destructive: #e34218;
+  --border: #e7e4dc;
+  --input: #e7e4dc;
+  --ring: #08752e;
+  --chart-1: #08752e;
+  --chart-2: #e34218;
+  --chart-3: #171717;
+  --chart-4: #b29a5b;
+  --chart-5: #6b7280;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #171717;
+  --sidebar-primary: #08752e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1efe9;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e7e4dc;
+  --sidebar-ring: #08752e;
+}
+
+.dark {
+  --background: #171717;
+  --foreground: #faf9f6;
+  --card: #1f1f1f;
+  --card-foreground: #faf9f6;
+  --popover: #1f1f1f;
+  --popover-foreground: #faf9f6;
+  --primary: #0e9a41;
+  --primary-foreground: #ffffff;
+  --secondary: #262626;
+  --secondary-foreground: #faf9f6;
+  --muted: #262626;
+  --muted-foreground: #a8a29e;
+  --accent: #e34218;
+  --accent-foreground: #ffffff;
+  --destructive: #e34218;
+  --border: #2c2c2c;
+  --input: #2c2c2c;
+  --ring: #0e9a41;
+  --chart-1: #0e9a41;
+  --chart-2: #e34218;
+  --chart-3: #faf9f6;
+  --chart-4: #d4bb77;
+  --chart-5: #9ca3af;
+  --sidebar: #1f1f1f;
+  --sidebar-foreground: #faf9f6;
+  --sidebar-primary: #0e9a41;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #faf9f6;
+  --sidebar-border: #2c2c2c;
+  --sidebar-ring: #0e9a41;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ---------- Marakuo design utilities ---------- */
+
+/* @utility definitions enable Tailwind variants (hover:, sm: etc.) */
+@utility shadow-brand {
+  box-shadow: 0 8px 30px -12px rgba(23, 23, 23, 0.18);
+}
+@utility shadow-brand-lg {
+  box-shadow: 0 20px 50px -20px rgba(23, 23, 23, 0.3);
+}
+@utility animate-wa-pulse {
+  animation: wa-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@utility animate-kenburns {
+  animation: kenburns 18s ease-in-out infinite alternate;
+}
+@utility animate-drift {
+  animation: drift 2.6s ease-in-out infinite;
+}
+
+/* Animation keyframes used by the utilities above */
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(8, 117, 46, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(8, 117, 46, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(8, 117, 46, 0);
+  }
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 0.4;
+  }
+}
+
+/* Custom scrollbar — subtle, brand-tinted */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #faf9f6;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9c5ba;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #08752e;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-kenburns,
+  .animate-drift,
+  .animate-wa-pulse {
+    animation: none;
+  }
+}
